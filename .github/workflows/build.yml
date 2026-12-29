@@ -23,6 +23,14 @@ jobs:
       - name: Core checks
         run: dotnet run --project tools/LynhCad.Manhole.Preview -- check
 
+      - name: Check every WPF window names its author in the footer
+        shell: pwsh
+        run: |
+          $bare = Get-ChildItem src -Recurse -Filter *.xaml |
+            Where-Object { (Select-String -Path $_.FullName -Pattern '<Window ' -Quiet) -and
+                           -not (Select-String -Path $_.FullName -SimpleMatch 'Text="Author: XOAMUREVIT.COM"' -Quiet) }
+          if ($bare) { throw "No author footer in: $($bare.Name -join ', ')" }
+
       - name: Build bundle for AutoCAD ${{ matrix.acad }}
         shell: pwsh
         run: .\build.ps1 -Acad ${{ matrix.acad }}
