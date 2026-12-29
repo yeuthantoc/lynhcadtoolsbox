@@ -43,6 +43,20 @@ namespace LynhCad.Manhole.Plugin.UI
             Bind(initial ?? ManholeParams.SampleRectangular());
         }
 
+        /// <summary>Bấm tên tác giả ở footer: mở trang web bằng trình duyệt mặc định.</summary>
+        private void OnAuthorLink(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            e.Handled = true;
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(e.Uri.AbsoluteUri) { UseShellExecute = true });
+            }
+            catch (Exception)
+            {
+                txtStatus.Text = "Could not open " + e.Uri.AbsoluteUri;
+            }
+        }
+
         private void Bind(ManholeParams p)
         {
             Params = p.Clone();

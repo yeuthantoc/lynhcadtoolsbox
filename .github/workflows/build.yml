@@ -28,7 +28,7 @@ jobs:
         run: |
           $bare = Get-ChildItem src -Recurse -Filter *.xaml |
             Where-Object { (Select-String -Path $_.FullName -Pattern '<Window ' -Quiet) -and
-                           -not (Select-String -Path $_.FullName -SimpleMatch 'Text="Author: XOAMUREVIT.COM"' -Quiet) }
+                           -not (Select-String -Path $_.FullName -SimpleMatch '>XOAMUREVIT.COM</Hyperlink>' -Quiet) }
           if ($bare) { throw "No author footer in: $($bare.Name -join ', ')" }
 
       - name: Build bundle for AutoCAD ${{ matrix.acad }}

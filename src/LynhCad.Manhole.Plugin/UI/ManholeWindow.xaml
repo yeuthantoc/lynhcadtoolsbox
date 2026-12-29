@@ -39,7 +39,7 @@
 
         <!-- Footer: mọi cửa sổ đều ghi tác giả (CI kiểm tra) -->
         <Border DockPanel.Dock="Bottom" Margin="0,8,0,0" Padding="4,4,0,0" BorderBrush="#FFC7C7CC" BorderThickness="0,1,0,0">
-            <TextBlock Text="Author: XOAMUREVIT.COM" FontSize="11" Foreground="#FF6E6E73" />
+            <TextBlock FontSize="11" Foreground="#FF6E6E73"><Run Text="Author: " /><Hyperlink NavigateUri="https://xoamurevit.com" ToolTip="https://xoamurevit.com" Foreground="#FF0071E3" KeyboardNavigation.IsTabStop="False" RequestNavigate="OnAuthorLink">XOAMUREVIT.COM</Hyperlink></TextBlock>
         </Border>
 
         <!-- Nút lệnh -->
